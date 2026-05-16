@@ -1,3 +1,4 @@
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import render
 from finance.models import Transaction
 from inventory.models import Item
@@ -5,6 +6,7 @@ from attendance.models import AttendanceRecord
 from events.models import Event
 from django.db.models import Sum
 
+@login_required
 def dashboard(request):
     # Finance summary
     income = Transaction.objects.filter(type='income').aggregate(Sum('amount'))['amount__sum'] or 0
